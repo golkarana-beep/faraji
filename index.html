@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3157d5">
+<meta name="description" content="دفتر هزینه‌های روزانه؛ ثبت و گزارش‌گیری شخصی با ذخیره‌سازی محلی در مرورگر">
+<title>دفتر هزینه‌های روزانه</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#17243a;--muted:#718096;--line:#e6ebf2;--primary:#3157d5;--teal:#13a89e;--red:#e05b69;--gold:#e4a83b;--shadow:0 12px 35px #23395d12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:10px 16px;font-weight:600;transition:.2s}button:hover{transform:translateY(-1px);filter:brightness(.97)}.primary{background:var(--primary);color:white}.soft{background:#edf1ff;color:var(--primary)}.danger{background:#fff0f1;color:var(--red)}.muted{color:var(--muted)}.wrap{max-width:1450px;margin:auto;padding:24px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}.brand h1{font-size:25px;margin:0 0 4px}.brand p{margin:0;color:var(--muted);font-size:13px}.actions{display:flex;gap:8px;flex-wrap:wrap}.layout{display:grid;grid-template-columns:minmax(320px,.85fr) minmax(0,1.7fr);gap:18px;align-items:start}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);margin-bottom:18px}.card h2{font-size:17px;margin:0 0 16px}.field{margin-bottom:13px}.field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fbfcfe;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px #3157d51a}.field textarea{min-height:74px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form-actions{display:flex;gap:8px}.form-actions button{flex:1}.note{font-size:12px;color:var(--muted);line-height:1.8}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.stat{background:white;border:1px solid var(--line);border-radius:17px;padding:16px;box-shadow:var(--shadow)}.stat small{color:var(--muted)}.stat strong{display:block;font-size:21px;margin-top:8px;overflow-wrap:anywhere}.stat:nth-child(2) strong{color:var(--primary)}.stat:nth-child(3) strong{color:var(--teal)}.filters{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:10px;align-items:end}.filters .field{margin:0}.charts{display:grid;grid-template-columns:1fr 1fr;gap:14px}.chartbox{border:1px solid var(--line);border-radius:15px;padding:14px;min-width:0}.chartbox h3{font-size:14px;margin:0 0 10px}.chartbox canvas{width:100%;height:220px;display:block}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:14px}table{border-collapse:collapse;width:100%;min-width:720px;font-size:13px}th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{background:#f7f9fc;color:#526078;font-weight:700}tr:last-child td{border-bottom:0}.amount{font-weight:700;font-variant-numeric:tabular-nums}.tag{display:inline-block;background:#edf2ff;color:#3157d5;border-radius:20px;padding:4px 9px;font-size:11px}.rowbtn{padding:6px 10px;font-size:12px}.empty{text-align:center;padding:30px;color:var(--muted)}.category-manage{display:flex;gap:8px;align-items:center}.category-manage input{flex:1;min-width:0}.hidden{display:none!important}.report-head{display:none}.cat-sums{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.cat-chip{background:#f5f7fc;border:1px solid var(--line);padding:8px 11px;border-radius:12px;font-size:12px}.cat-chip b{display:block;margin-top:3px}.toast{position:fixed;bottom:20px;left:20px;background:#17243a;color:white;padding:12px 18px;border-radius:12px;box-shadow:var(--shadow);z-index:99;opacity:0;transform:translateY(12px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}.danger-link{color:var(--red);background:none;padding:5px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}}
+@media(max-width:560px){.wrap{padding:13px}.top{align-items:flex-start;flex-direction:column}.brand h1{font-size:21px}.card{padding:15px}.grid2,.charts,.filters{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:17px}.actions button{font-size:12px;padding:9px 11px}}
+@media print{body{background:white}.wrap{max-width:none;padding:0}.top,.entry-panel,.filters,.no-print,.actions,.rowbtn,.category-panel{display:none!important}.layout{display:block}.card,.stat{box-shadow:none;border:1px solid #ddd;break-inside:avoid}.report-head{display:block;margin-bottom:12px}.charts{grid-template-columns:1fr 1fr}.chartbox canvas{height:170px}.tablewrap{overflow:visible}table{min-width:0;font-size:10px}th,td{padding:6px}.stats{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><h1>دفتر هزینه‌های روزانه</h1><p>ثبت، پایش و گزارش‌گیری هزینه‌ها · اطلاعات فقط در مرورگر همین دستگاه ذخیره می‌شود</p></div>
+ <div class="actions">
+  <button class="soft" id="exportBtn">پشتیبان‌گیری JSON</button>
+  <button class="soft" id="importBtn">بازیابی اطلاعات</button><input id="importFile" type="file" accept=".json,application/json" class="hidden">
+  <button class="primary" id="printBtn">چاپ / ذخیره PDF</button>
+ </div>
+</header>
+<div class="layout">
+ <aside>
+  <section class="card entry-panel">
+   <h2 id="formTitle">ثبت هزینه جدید</h2>
+   <form id="expenseForm">
+    <div class="field"><label for="category">دسته‌بندی هزینه</label><select id="category" required></select></div>
+    <div class="grid2">
+     <div class="field"><label for="expenseDate">تاریخ هزینه (شمسی)</label><input id="expenseDate" type="text" placeholder="۱۴۰۵/۰۱/۰۱" autocomplete="off" required></div>
+     <div class="field"><label for="amount">مبلغ (ریال)</label><input id="amount" type="text" inputmode="numeric" placeholder="مثلاً ۲۵,۰۰۰,۰۰۰" required></div>
+    </div>
+    <div class="field"><label for="description">شرح هزینه</label><input id="description" type="text" maxlength="160" placeholder="مثلاً خرید ملزومات اداری" required></div>
+    <div class="field"><label for="generalNote">توضیحات کلی (مشترک در فرم ثبت)</label><textarea id="generalNote" maxlength="1000" placeholder="توضیحات تکمیلی این هزینه..."></textarea></div>
+    <div class="form-actions"><button class="primary" type="submit" id="saveBtn">ذخیره هزینه</button><button class="soft hidden" type="button" id="cancelEdit">انصراف</button></div>
+   </form>
+   <p class="note">اطلاعات پس از ذخیره در حافظه مرورگر همین دستگاه نگهداری می‌شود. برای انتقال به دستگاه دیگر، از پشتیبان‌گیری JSON استفاده کنید.</p>
+  </section>
+  <section class="card category-panel">
+   <h2>مدیریت دسته‌بندی‌ها</h2>
+   <div class="category-manage"><input id="newCategory" placeholder="نام دسته‌بندی جدید" maxlength="40"><button class="soft" id="addCategory">افزودن</button></div>
+   <p class="note">برای حذف دسته‌بندی، ابتدا مطمئن شوید هزینه‌ای با آن ثبت نشده است.</p>
+   <div id="categoryList"></div>
+  </section>
+ </aside>
+ <main>
+  <div class="report-head"><h2>گزارش مدیریتی هزینه‌ها</h2><p id="printPeriod"></p></div>
+  <section class="stats">
+   <div class="stat"><small>جمع کل هزینه‌های فیلترشده</small><strong id="totalAll">۰ ریال</strong></div>
+   <div class="stat"><small>تعداد ثبت‌ها</small><strong id="totalCount">۰</strong></div>
+   <div class="stat"><small>تعداد دسته‌بندی فعال</small><strong id="activeCats">۰</strong></div>
+  </section>
+  <section class="card">
+   <h2>فیلتر گزارش</h2>
+   <div class="filters">
+    <div class="field"><label for="filterCategory">دسته‌بندی</label><select id="filterCategory"></select></div>
+    <div class="field"><label for="fromDate">از تاریخ شمسی</label><input id="fromDate" type="text" placeholder="۱۴۰۵/۰۱/۰۱" autocomplete="off"></div>
+    <div class="field"><label for="toDate">تا تاریخ شمسی</label><input id="toDate" type="text" placeholder="۱۴۰۵/۱۲/۲۹" autocomplete="off"></div>
+    <button class="soft" id="clearFilters">پاک‌کردن فیلتر</button>
+   </div>
+  </section>
+  <section class="card" id="reportArea">
+   <h2>نمای کلی و نمودارها</h2>
+   <div class="charts">
+    <div class="chartbox"><h3>مجموع هزینه به تفکیک دسته‌بندی (ریال)</h3><canvas id="barChart"></canvas></div>
+    <div class="chartbox"><h3>سهم هر دسته‌بندی از کل هزینه</h3><canvas id="pieChart"></canvas></div>
+   </div>
+   <div id="categoryTotals" class="cat-sums"></div>
+  </section>
+  <section class="card">
+   <h2>ریز هزینه‌های ثبت‌شده</h2>
+   <div class="tablewrap"><table><thead><tr><th>ردیف</th><th>تاریخ</th><th>دسته‌بندی</th><th>شرح هزینه</th><th>مبلغ (ریال)</th><th>توضیحات کلی</th><th class="no-print">عملیات</th></tr></thead><tbody id="expenseRows"></tbody></table><div id="emptyState" class="empty hidden">برای این فیلتر هنوز هزینه‌ای ثبت نشده است.</div></div>
+  </section>
+ </main>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+'use strict';
+const STORAGE_KEY='daily-expenses-dashboard-v1';
+const DEFAULT_CATEGORIES=['خوراک و مواد غذایی','حمل‌ونقل','مسکن و اجاره','قبوض و خدمات','درمان و سلامت','خرید و پوشاک','آموزش','تفریح','سایر'];
+let categories=[...DEFAULT_CATEGORIES], expenses=[], editingId=null;
+const $=id=>document.getElementById(id);
+const faDigits=s=>String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const toFa=s=>String(s).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]);
+const money=n=>toFa(Math.round(Number(n)||0).toLocaleString('en-US'))+' ریال';
+const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function currentJalali(){try{const p=new Intl.DateTimeFormat('en-u-ca-persian-nu-latn',{year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());let o={};p.forEach(x=>o[x.type]=x.value);return `${o.year}/${o.month}/${o.day}`;}catch(e){return ''}}
+function cleanDate(v){let s=faDigits(v).replace(/-/g,'/').trim();let m=s.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);if(!m)return null;let y=+m[1],mo=+m[2],d=+m[3];if(y<1300||y>1600||mo<1||mo>12||d<1||d>31)return null;if(mo>6&&d>30)return null;return `${y}/${String(mo).padStart(2,'0')}/${String(d).padStart(2,'0')}`}
+function initDatepickers(){$('expenseDate').placeholder='۱۴۰۵/۰۱/۰۱ (شمسی؛ دستی وارد کنید)';$('fromDate').placeholder='۱۴۰۵/۰۱/۰۱';$('toDate').placeholder='۱۴۰۵/۱۲/۲۹';}
+function load(){try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){const d=JSON.parse(raw);if(Array.isArray(d.categories)&&d.categories.length)categories=d.categories;if(Array.isArray(d.expenses))expenses=d.expenses.filter(x=>x&&x.id&&x.date&&x.category&&Number.isFinite(Number(x.amount)));}}catch(e){notify('خواندن اطلاعات ذخیره‌شده با خطا روبه‌رو شد.');}}
+function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({version:1,categories,expenses,updatedAt:new Date().toISOString()}));}catch(e){notify('ذخیره‌سازی ناموفق بود؛ فضای ذخیره‌سازی مرورگر را بررسی کنید.');}}
+function notify(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(notify.timer);notify.timer=setTimeout(()=>t.classList.remove('show'),2800)}
+function renderCategories(){const old=$('category').value, filt=$('filterCategory').value;$('category').innerHTML=categories.map(c=>`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');$('filterCategory').innerHTML='<option value="">همه دسته‌بندی‌ها</option>'+categories.map(c=>`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');if(categories.includes(old))$('category').value=old;if(categories.includes(filt))$('filterCategory').value=filt;$('categoryList').innerHTML=categories.map(c=>`<div class="category-manage" style="margin-top:8px"><span class="tag">${escapeHtml(c)}</span><span style="flex:1"></span><button class="danger-link" data-delcat="${escapeHtml(c)}" title="حذف دسته‌بندی">حذف</button></div>`).join('');}
+function filtered(){const cat=$('filterCategory').value,from=cleanDate($('fromDate').value),to=cleanDate($('toDate').value);return expenses.filter(e=>(!cat||e.category===cat)&&(!from||e.date>=from)&&(!to||e.date<=to)).sort((a,b)=>b.date.localeCompare(a.date)||b.createdAt-a.createdAt)}
+function render(){const list=filtered(),sum=list.reduce((s,e)=>s+Number(e.amount),0),active=new Set(list.map(e=>e.category)).size;$('totalAll').textContent=money(sum);$('totalCount').textContent=toFa(list.length);$('activeCats').textContent=toFa(active);$('expenseRows').innerHTML=list.map((e,i)=>`<tr><td>${toFa(i+1)}</td><td>${toFa(e.date)}</td><td><span class="tag">${escapeHtml(e.category)}</span></td><td>${escapeHtml(e.description)}</td><td class="amount">${toFa(Number(e.amount).toLocaleString('en-US'))}</td><td>${escapeHtml(e.note||'—')}</td><td class="no-print"><button class="soft rowbtn" data-edit="${e.id}">ویرایش</button> <button class="danger rowbtn" data-delete="${e.id}">حذف</button></td></tr>`).join('');$('emptyState').classList.toggle('hidden',list.length>0);$('printPeriod').textContent=`بازه گزارش: ${$('fromDate').value||'ابتدای اطلاعات'} تا ${$('toDate').value||'امروز'} · دسته‌بندی: ${$('filterCategory').selectedOptions[0]?.text||'همه'}`;const sums={};list.forEach(e=>sums[e.category]=(sums[e.category]||0)+Number(e.amount));$('categoryTotals').innerHTML=Object.entries(sums).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div class="cat-chip">${escapeHtml(c)}<b>${money(v)}</b></div>`).join('')||'<span class="muted note">داده‌ای برای نمایش وجود ندارد.</span>';drawBar(sums);drawPie(sums,sum);}
+function canvasCtx(id){const c=$(id),r=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;c.width=Math.max(300,r.width*dpr);c.height=220*dpr;const ctx=c.getContext('2d');ctx.scale(dpr,dpr);return {ctx,w:r.width,h:220};}
+function drawBar(sums){const {ctx,w,h}=canvasCtx('barChart');ctx.clearRect(0,0,w,h);const entries=Object.entries(sums).sort((a,b)=>b[1]-a[1]);if(!entries.length){ctx.fillStyle='#8491a5';ctx.textAlign='center';ctx.font='13px Vazirmatn,Tahoma';ctx.fillText('داده‌ای برای نمایش نیست',w/2,h/2);return}const max=Math.max(...entries.map(x=>x[1]),1),left=38,bottom=42,top=12,usable=w-left-12,slot=usable/entries.length,bw=Math.min(42,slot*.58);entries.forEach(([name,val],i)=>{let bh=(h-top-bottom)*val/max,x=left+i*slot+(slot-bw)/2,y=h-bottom-bh;ctx.fillStyle=['#3157d5','#13a89e','#e4a83b','#8b6bd6','#e05b69','#4c91c7'][i%6];ctx.beginPath();ctx.roundRect(x,y,bw,bh,6);ctx.fill();ctx.fillStyle='#526078';ctx.font='10px Vazirmatn,Tahoma';ctx.textAlign='center';ctx.fillText(shortNum(val),x+bw/2,Math.max(10,y-5));ctx.save();ctx.translate(x+bw/2,h-13);ctx.rotate(-.25);ctx.fillText(name.length>11?name.slice(0,10)+'…':name,0,0);ctx.restore();});}
+function shortNum(n){if(n>=1e9)return toFa((n/1e9).toFixed(1))+'B';if(n>=1e6)return toFa((n/1e6).toFixed(1))+'M';if(n>=1e3)return toFa((n/1e3).toFixed(0))+'K';return toFa(n)}
+function drawPie(sums,total){const {ctx,w,h}=canvasCtx('pieChart');ctx.clearRect(0,0,w,h);const entries=Object.entries(sums).sort((a,b)=>b[1]-a[1]);if(!total){ctx.fillStyle='#8491a5';ctx.textAlign='center';ctx.font='13px Vazirmatn,Tahoma';ctx.fillText('داده‌ای برای نمایش نیست',w/2,h/2);return}const cx=w*.34,cy=105,r=Math.min(78,w*.25),colors=['#3157d5','#13a89e','#e4a83b','#8b6bd6','#e05b69','#4c91c7','#70a65c','#c17b48'];let angle=-Math.PI/2;entries.forEach(([name,val],i)=>{const a=val/total*Math.PI*2;ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,angle,angle+a);ctx.closePath();ctx.fillStyle=colors[i%colors.length];ctx.fill();angle+=a;});let y=32;ctx.font='11px Vazirmatn,Tahoma';ctx.textAlign='right';entries.slice(0,7).forEach(([name,val],i)=>{ctx.fillStyle=colors[i%colors.length];ctx.fillRect(w*.62,y-9,9,9);ctx.fillStyle='#526078';ctx.fillText(`${name.slice(0,12)} ${Math.round(val/total*100)}٪`,w*.60,y);y+=25;});}
+function resetForm(){editingId=null;$('expenseForm').reset();$('expenseDate').value=currentJalali();$('formTitle').textContent='ثبت هزینه جدید';$('saveBtn').textContent='ذخیره هزینه';$('cancelEdit').classList.add('hidden');}
+$('expenseForm').addEventListener('submit',e=>{e.preventDefault();const date=cleanDate($('expenseDate').value),amount=Number(faDigits($('amount').value).replace(/[,\s٬]/g,'')),category=$('category').value,description=$('description').value.trim();if(!date){notify('تاریخ شمسی را به شکل ۱۴۰۵/۰۱/۰۱ وارد کنید.');return}if(!Number.isSafeInteger(amount)||amount<=0){notify('مبلغ باید عدد صحیح و بزرگ‌تر از صفر باشد.');return}if(!description||!category){notify('دسته‌بندی و شرح هزینه الزامی است.');return}const existing=expenses.find(x=>x.id===editingId);const item={id:editingId||String(Date.now())+Math.random().toString(16).slice(2),date,category,description,amount,note:$('generalNote').value.trim(),createdAt:existing?.createdAt||Date.now()};if(editingId)expenses=expenses.map(x=>x.id===editingId?item:x);else expenses.push(item);persist();render();resetForm();notify(editingId?'هزینه ویرایش شد.':'هزینه ذخیره شد.');});
+$('cancelEdit').onclick=resetForm;
+$('expenseRows').addEventListener('click',e=>{const edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-delete]');if(edit){const x=expenses.find(a=>a.id===edit.dataset.edit);if(!x)return;$('category').value=x.category;$('expenseDate').value=x.date;$('amount').value=Number(x.amount).toLocaleString('en-US');$('description').value=x.description;$('generalNote').value=x.note||'';editingId=x.id;$('formTitle').textContent='ویرایش هزینه';$('saveBtn').textContent='ذخیره تغییرات';$('cancelEdit').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}if(del&&confirm('این هزینه حذف شود؟')){expenses=expenses.filter(x=>x.id!==del.dataset.delete);persist();render();notify('هزینه حذف شد.');}});
+$('categoryList').addEventListener('click',e=>{const b=e.target.closest('[data-delcat]');if(!b)return;const c=b.dataset.delcat;if(expenses.some(x=>x.category===c)){notify('این دسته‌بندی دارای هزینه ثبت‌شده است و قابل حذف نیست.');return}if(categories.length<2){notify('حداقل یک دسته‌بندی باید باقی بماند.');return}categories=categories.filter(x=>x!==c);persist();renderCategories();render();notify('دسته‌بندی حذف شد.');});
+$('addCategory').onclick=()=>{const v=$('newCategory').value.trim();if(!v)return notify('نام دسته‌بندی را وارد کنید.');if(categories.some(x=>x.toLowerCase()===v.toLowerCase()))return notify('این دسته‌بندی از قبل وجود دارد.');categories.push(v);$('newCategory').value='';persist();renderCategories();notify('دسته‌بندی اضافه شد.');};
+['filterCategory','fromDate','toDate'].forEach(id=>$(id).addEventListener('change',render));
+$('clearFilters').onclick=()=>{$('filterCategory').value='';$('fromDate').value='';$('toDate').value='';render()};
+$('amount').addEventListener('input',e=>{let v=faDigits(e.target.value).replace(/[^\d]/g,'');e.target.value=v?Number(v).toLocaleString('en-US'):''});
+$('exportBtn').onclick=()=>{const data={app:'دفتر هزینه‌های روزانه',version:1,exportedAt:new Date().toISOString(),categories,expenses};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='backup-expenses-'+currentJalali().replaceAll('/','-')+'.json';a.click();URL.revokeObjectURL(url);notify('فایل پشتیبان آماده شد.');};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.expenses)||!Array.isArray(d.categories))throw Error('ساختار فایل معتبر نیست');const valid=d.expenses.every(x=>x&&x.id&&cleanDate(x.date)&&d.categories.includes(x.category)&&Number.isSafeInteger(Number(x.amount))&&Number(x.amount)>0);if(!valid)throw Error('برخی اطلاعات فایل معتبر نیستند');if(!confirm(`اطلاعات فعلی با ${d.expenses.length} ثبت جایگزین شود؟ پیش از بازیابی، در صورت نیاز پشتیبان بگیرید.`))return;categories=[...new Set(d.categories.map(String))];expenses=d.expenses.map(x=>({...x,date:cleanDate(x.date),amount:Number(x.amount)}));persist();renderCategories();render();resetForm();notify('بازیابی اطلاعات با موفقیت انجام شد.');}catch(err){alert('بازیابی انجام نشد: '+err.message)}finally{e.target.value=''}});
+$('printBtn').onclick=()=>{render();window.print()};
+window.addEventListener('resize',()=>{clearTimeout(window._resizeTimer);window._resizeTimer=setTimeout(render,150)});
+load();renderCategories();initDatepickers();$('expenseDate').value=currentJalali();render();
+</script>
+</body></html>
